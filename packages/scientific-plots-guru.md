@@ -1,6 +1,14 @@
-# Scientific Plots Guru
+---
+name: scientific-plots-guru
+description: "Design, create and audit scientific plots, multipanel figures, graphical abstracts, captions and accessible descriptions. Plot directly from research data. Use for research charts, simulation fields, model diagnostics, uncertainty, journal artwork, posters or talks, including gráficos científicos and resumos gráficos. Skip unrelated illustration, general prose editing and standalone statistics questions."
+license: MIT
+metadata:
+  version: "1.0.0"
+  homepage: "https://github.com/volpatto/scientific-plots-guru-skill"
+  repository: "https://github.com/volpatto/scientific-plots-guru-skill"
+---
 
-[Project website](https://github.com/volpatto/scientific-plots-guru-skill) · [Downloads](https://github.com/volpatto/scientific-plots-guru-skill/releases/latest)
+# Scientific Plots Guru
 
 Make the scientific comparison easy to read and possible to check. Work in the user's environment and language. Follow the requested language for the figure and the venue's conventions. When unspecified, use English for research figure labels and keep notation consistent with the manuscript.
 

@@ -23,7 +23,7 @@ git switch -c improve-figure-guidance
 | ZIP layouts and the standalone Markdown guide | [build.py](build.py) and [package tests](tests/test_packages.py) |
 | Release notes, checksums and validation | [release.py](release.py), [release tests](tests/test_release.py) and [GitHub Actions](.github/workflows/release.yml) |
 
-Keep the entry point short. Link every new reference from `SKILL.md` with a relative path. Use the repository URL for `metadata.homepage` and `metadata.repository` in the skill. The plugin uses `homepage`, `repository` and `extensions.com.openai.interface.websiteURL` for the same address. Edit the source files and regenerate [packages](packages). Hand edits to generated files will disappear on the next build.
+Keep the entry point short. Link every new reference from `SKILL.md` with a relative path. Use the repository URL for `metadata.homepage` and `metadata.repository` in the skill. The plugin uses `homepage`, `repository` and `extensions.com.openai.interface.websiteURL` for the same address. Keep this URL in metadata only. The standalone guide inherits the skill’s YAML header. Edit the source files and regenerate [packages](packages). Hand edits to generated files will disappear on the next build.
 
 Open each source you cite and check the relevant section or figure. State when a recommendation applies and identify any assumptions behind your interpretation. For changing policies, include the official source, date and scope. Use synthetic examples or data cleared for redistribution. Keep confidential data and publisher PDFs out of the repository.
 

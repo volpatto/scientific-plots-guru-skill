@@ -23,7 +23,11 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(f'  {key}: "{release.SITE}"', self.skill.split("---\n", 2)[1])
         interface = self.manifest["extensions"]["com.openai"]["interface"]
         self.assertEqual(interface["websiteURL"], release.SITE)
-        self.assertIn(release.SITE.encode(), build.outputs()[f"{build.NAME}.md"])
+        guide = build.outputs()[f"{build.NAME}.md"].decode("utf-8")
+        for document in (self.skill, guide):
+            _, metadata, instructions = document.split("---\n", 2)
+            self.assertIn(release.SITE, metadata)
+            self.assertNotIn(release.SITE, instructions)
 
     def test_staged_assets_and_links(self):
         with tempfile.TemporaryDirectory() as folder:

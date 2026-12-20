@@ -53,9 +53,7 @@ def handbook(data):
         if not name.endswith(".md"):
             continue
         md = payload.decode()
-        if name == "SKILL.md":
-            md = md.split("---\n", 2)[2].strip()
-        else:
+        if name != "SKILL.md":
             md = f'<a id="{Path(name).stem}"></a>\n\n' + md
         md = re.sub(
             r"\((?:references/)?([\w-]+)\.md(?:#([\w-]+))?\)",
