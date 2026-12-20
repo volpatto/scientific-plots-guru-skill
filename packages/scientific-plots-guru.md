@@ -1,5 +1,7 @@
 # Scientific Plots Guru
 
+[Project website](https://github.com/volpatto/scientific-plots-guru-skill) · [Downloads](https://github.com/volpatto/scientific-plots-guru-skill/releases/latest)
+
 Make the scientific comparison easy to read and possible to check. Work in the user's environment and language. Follow the requested language for the figure and the venue's conventions. When unspecified, use English for research figure labels and keep notation consistent with the manuscript.
 
 ## Before handling material

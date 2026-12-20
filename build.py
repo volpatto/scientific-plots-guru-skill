@@ -1,4 +1,4 @@
-"""Build offline uploads from one canonical skill. Python 3.9+, standard library."""
+"""Build web uploads and a local installer from one skill. Python 3.9+, stdlib."""
 
 import io
 import re
@@ -25,7 +25,7 @@ def files():
     return {path: (SOURCE / path).read_bytes() for path in paths}
 
 
-def archive(data, prefix="", plugin=False):
+def archive(data, prefix="", *, root_files=()):
     stream = io.BytesIO()
     # Fixed ZIP metadata and uncompressed text give portable, reproducible bytes.
     with ZipFile(stream, "w") as bundle:
@@ -36,8 +36,11 @@ def archive(data, prefix="", plugin=False):
             info.external_attr = 0o100644 << 16
             bundle.writestr(info, payload)
 
-        if plugin:
-            add("plugin.json", (ROOT / "plugin.json").read_bytes())
+        for name in root_files:
+            path = ROOT / name
+            if path.is_symlink() or not path.is_file():
+                raise ValueError(f"Expected a regular file: {path}")
+            add(name, path.read_bytes())
         for name, payload in data.items():
             add(prefix + name, payload)
     return stream.getvalue()
@@ -69,7 +72,12 @@ def outputs():
     return {
         f"{NAME}-claude.zip": archive(data, f"{NAME}/"),
         f"{NAME}-gemini.zip": archive(data),
-        f"{NAME}-chatgpt.zip": archive(data, f"skills/{NAME}/", plugin=True),
+        f"{NAME}-chatgpt.zip": archive(
+            data, f"skills/{NAME}/", root_files=("plugin.json",)
+        ),
+        f"{NAME}-local.zip": archive(
+            data, f"skills/{NAME}/", root_files=("install.py", "LICENSE")
+        ),
         f"{NAME}.md": handbook(data),
     }
 

@@ -2,5 +2,17 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "scientific-plots-guru",
   "version": "1.0.0",
-  "description": "Plan, plot and review scientific figures, uncertainty displays and graphical abstracts."
+  "description": "Plan, plot and review scientific figures, uncertainty displays and graphical abstracts.",
+  "homepage": "https://github.com/volpatto/scientific-plots-guru-skill",
+  "repository": "https://github.com/volpatto/scientific-plots-guru-skill",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Scientific Plots Guru",
+        "shortDescription": "Design and review scientific plots and graphical abstracts",
+        "websiteURL": "https://github.com/volpatto/scientific-plots-guru-skill"
+      }
+    }
+  }
 }

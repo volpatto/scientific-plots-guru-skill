@@ -1,28 +1,32 @@
 # Scientific Plots Guru
 
-[Skill](skills/scientific-plots-guru/SKILL.md) · [Sources](skills/scientific-plots-guru/references/sources.md) · [MIT license](LICENSE)
+[Latest release](https://github.com/volpatto/scientific-plots-guru-skill/releases/latest) · [Contributing](CONTRIBUTING.md) · [Skill](skills/scientific-plots-guru/SKILL.md) · [Sources](skills/scientific-plots-guru/references/sources.md) · [MIT license](LICENSE)
 
 Ask your assistant to design a research figure, plot data in your existing codebase, review a chart against its source, or plan a graphical abstract. The skill tells the assistant how to check the scientific comparison and how to report what it could verify. Rendering requires a host with suitable tools. The skill itself consists of text files.
 
 ## Install
 
+Download the **latest stable release** for your client. Each link downloads a file directly. Choose an [earlier version](https://github.com/volpatto/scientific-plots-guru-skill/releases) if you need to reproduce a specific setup. [SHA-256 checksums](https://github.com/volpatto/scientific-plots-guru-skill/releases/latest/download/SHA256SUMS) are available for all five downloads.
+
 ### ChatGPT, Claude or Gemini in the browser
 
-Choose **one** ZIP for your product. Download the actual file under [packages](packages), without unzipping it. If your repository viewer shows a file page, choose **Download raw file**. The repository ZIP contains development files and has a different layout.
+Upload the ZIP for your product **without extracting it**. Each app expects a different folder layout.
 
 | Product | Download | Import and use |
 | --- | --- | --- |
-| [ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) | [ChatGPT plugin](packages/scientific-plots-guru-chatgpt.zip) | In ChatGPT web, open **Plugins → Add ZIP file** if available. Import the personal copy and enable it. Type `@` to select the skill or ask for it by name. |
-| [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | [Claude skill](packages/scientific-plots-guru-claude.zip) | Enable code execution and file creation where required. Choose **Plugins → Add → Upload plugin**. In the older interface use **Customize → Skills → + → Create skill → Upload a skill**. Enable the skill. |
-| [Gemini Apps](https://support.google.com/gemini/answer/17094296?hl=en) | [Gemini skill](packages/scientific-plots-guru-gemini.zip) | On a computer, choose **Customize → Skills → Create → Upload**, select the ZIP, review and create the skill. Ask for it by name. |
+| [ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) | [Download ChatGPT plugin ZIP](https://github.com/volpatto/scientific-plots-guru-skill/releases/latest/download/scientific-plots-guru-chatgpt.zip) | In ChatGPT web, open **Plugins → Add ZIP file** if available. Import the personal copy and enable it. Type `@` to select the skill or ask for it by name. |
+| [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | [Download Claude skill ZIP](https://github.com/volpatto/scientific-plots-guru-skill/releases/latest/download/scientific-plots-guru-claude.zip) | Enable code execution and file creation where required. Choose **Plugins → Add → Upload plugin**. In the older interface use **Customize → Skills → + → Create skill → Upload a skill**. Enable the skill. |
+| [Gemini Apps](https://support.google.com/gemini/answer/17094296?hl=en) | [Download Gemini skill ZIP](https://github.com/volpatto/scientific-plots-guru-skill/releases/latest/download/scientific-plots-guru-gemini.zip) | On a computer, choose **Customize → Skills → Create → Upload**, select the ZIP, review and create the skill. Ask for it by name. |
 
 Availability varies by plan, product and administrator. The ChatGPT ZIP uses a [portable plugin manifest](https://developers.openai.com/plugins/build/plugins). The [standalone skill uploader](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) is a separate interface. Claude's ZIP contains a single skill directory. Gemini's ZIP opens directly at `SKILL.md`.
 
-**No upload menu for skills?** If attachments are allowed, attach [the complete Markdown guide](packages/scientific-plots-guru.md) to a conversation and ask “Use the attached Scientific Plots Guru guide to review my figure.” This supplies context for that chat only. Check confidentiality before sharing research material.
+**No upload menu for skills?** If attachments are allowed, [download the Markdown guide](https://github.com/volpatto/scientific-plots-guru-skill/releases/latest/download/scientific-plots-guru.md), attach it to a conversation and ask “Use the attached Scientific Plots Guru guide to review my figure.” This supplies context for that chat only. Check confidentiality before sharing research material.
 
 ### Codex, Claude Code, Antigravity and Gemini CLI
 
-Open a terminal in the repository root after cloning or extracting the repository. Run the command for your client. The installer needs Python 3.9+ and no third-party packages. On Windows, use `py -3` in place of `python3`.
+1. **[Download the local installer ZIP](https://github.com/volpatto/scientific-plots-guru-skill/releases/latest/download/scientific-plots-guru-local.zip)** and extract it into a new folder. No Git checkout is required.
+2. Open a terminal in the folder containing `install.py` and `skills/`.
+3. Run the command below for your client. The installer needs Python 3.9+ and uses only the standard library. On Windows, replace `python3` with `py -3`.
 
 | Client | User installation | Verify in the client |
 | --- | --- | --- |
@@ -39,7 +43,16 @@ python3 install.py codex claude
 python3 install.py codex claude --check
 ```
 
-For a **single project**, add `--project /path/to/existing/project` to any command, including update or removal. Use `--update` after obtaining a new copy of this repository. Use `--uninstall` to remove clean managed copies. A shared directory serves all clients that read it. Uninstalling one shared copy affects those clients.
+For a **single project**, add `--project /path/to/existing/project` to any command, including update or removal. To upgrade, extract the latest local installer into a fresh folder and run the same command there with `--update`. Use `--uninstall` to remove clean managed copies. A shared directory serves all clients that read it. Uninstalling one shared copy affects those clients.
+
+<details>
+<summary>Verify a download or update a web installation</summary>
+
+Download `SHA256SUMS` from the same release. For example, to check the local ZIP, run `shasum -a 256 scientific-plots-guru-local.zip` on macOS, `sha256sum scientific-plots-guru-local.zip` on Linux or `Get-FileHash .\scientific-plots-guru-local.zip -Algorithm SHA256` in PowerShell. Compare the full digest with the line for that file. If it differs, discard the download and check the version before retrying.
+
+For a web update, download the new ZIP for your app and use its update or import menu. Preserve any personal edits first. Check that only one copy is active.
+
+</details>
 
 <details>
 <summary>Manual installation, paths and troubleshooting</summary>
@@ -98,7 +111,7 @@ This statement covers development of the skill. Researchers must disclose their 
 
 ## Maintenance and license
 
-Edit `skills/scientific-plots-guru/`, then rebuild and check the tracked packages from the repository root. The tests use temporary profiles and check installer behavior, archive contents and document links. See [behavioral checks](tests/scenarios.md) for tasks to try in a host.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, local testing, versioning and automated releases. See the [changelog](CHANGELOG.md) for changes by version and [behavioral checks](tests/scenarios.md) for tasks to try in a host. To rebuild and test a checkout, run the following commands in its root directory.
 
 ```sh
 python3 build.py

@@ -1,7 +1,10 @@
-"""Check the delivered documents, including the three different ZIP roots."""
+"""Check the web downloads, Markdown guide and extracted local installer."""
 
 import json
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
 from zipfile import ZipFile
@@ -9,6 +12,14 @@ from zipfile import ZipFile
 import build
 
 NAME = "scientific-plots-guru"
+
+
+def skill_files(root):
+    return {
+        p.relative_to(root).as_posix(): p.read_bytes()
+        for p in root.rglob("*")
+        if p.is_file() and p.name != ".DS_Store"
+    }
 
 
 class PackageTests(unittest.TestCase):
@@ -20,16 +31,13 @@ class PackageTests(unittest.TestCase):
                 )
 
     def test_zip_layout_and_contents(self):
-        expected = {
-            p.relative_to(build.SOURCE).as_posix(): p.read_bytes()
-            for p in build.SOURCE.rglob("*")
-            if p.is_file() and p.name != ".DS_Store"
-        }
+        expected = skill_files(build.SOURCE)
         self.assertEqual(expected["LICENSE.txt"], (build.ROOT / "LICENSE").read_bytes())
         for client, prefix in (
             ("gemini", ""),
             ("claude", NAME + "/"),
             ("chatgpt", f"skills/{NAME}/"),
+            ("local", f"skills/{NAME}/"),
         ):
             with (
                 self.subTest(client=client),
@@ -38,6 +46,12 @@ class PackageTests(unittest.TestCase):
                 self.assertIsNone(archive.testzip())
                 names = archive.namelist()
                 self.assertEqual(len(names), len(set(names)))
+                if client == "local":
+                    for file in ("install.py", "LICENSE"):
+                        self.assertEqual(
+                            archive.read(file), (build.ROOT / file).read_bytes()
+                        )
+                        names.remove(file)
                 if client == "chatgpt":
                     manifest = json.loads(archive.read("plugin.json"))
                     self.assertEqual(manifest["name"], NAME)
@@ -54,6 +68,28 @@ class PackageTests(unittest.TestCase):
                         archive.read(member), expected[member[len(prefix) :]]
                     )
                     archive.read(member).decode("utf-8")
+
+    def test_extracted_local_installer(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "unpacked installer"
+            project = Path(temp) / "test project"
+            project.mkdir()
+            with ZipFile(build.OUT / f"{NAME}-local.zip") as archive:
+                archive.extractall(folder)
+            cmd = [
+                sys.executable,
+                "-I",
+                "install.py",
+                "codex",
+                "--project",
+                str(project),
+            ]
+            for flags in ([], ["--check"]):
+                subprocess.run(cmd + flags, cwd=folder, check=True, capture_output=True)
+            self.assertEqual(
+                skill_files(project / ".agents" / "skills" / NAME),
+                skill_files(build.SOURCE),
+            )
 
     def test_document_links(self):
         sources = list(build.SOURCE.rglob("*.md"))
