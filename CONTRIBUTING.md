@@ -23,9 +23,9 @@ git switch -c improve-figure-guidance
 | ZIP layouts and the standalone Markdown guide | [build.py](build.py) and [package tests](tests/test_packages.py) |
 | Release notes, checksums and validation | [release.py](release.py), [release tests](tests/test_release.py) and [GitHub Actions](.github/workflows/release.yml) |
 
-Keep the entry point short. Link every new reference from `SKILL.md` with a relative path. Use the repository URL for `metadata.homepage` and `metadata.repository` in the skill. The plugin uses `homepage`, `repository` and `extensions.com.openai.interface.websiteURL` for the same address. Keep this URL in metadata only. The standalone guide inherits the skill’s YAML header. Edit the source files and regenerate [packages](packages). Hand edits to generated files will disappear on the next build.
+Keep the entry point short. Link every new reference from `SKILL.md` with a relative path and add its filename stem to `FIGURE_GUIDES` in `tests/test_packages.py`. Use the repository URL for `metadata.homepage` and `metadata.repository` in the skill. The plugin uses `homepage`, `repository` and `extensions.com.openai.interface.websiteURL` for the same address. Keep this URL in metadata only. The standalone guide inherits the skill’s YAML header. Edit the source files and regenerate [packages](packages). Hand edits to generated files will disappear on the next build.
 
-Open each source you cite and check the relevant section or figure. State when a recommendation applies and identify any assumptions behind your interpretation. For changing policies, include the official source, date and scope. Use synthetic examples or data cleared for redistribution. Keep confidential data and publisher PDFs out of the repository.
+Open each source you cite and check the relevant section or figure. State when a recommendation applies and identify any assumptions behind your interpretation. Keep the installed material focused on visual design, data fidelity and figure review. Keep guidance for researchers about their own responsibilities in the root README. Use synthetic examples or data cleared for redistribution. Keep confidential data and publisher PDFs out of the repository.
 
 ## Build and test
 
@@ -52,7 +52,7 @@ For a behavior change, add a case to [the scenarios](tests/scenarios.md). Try th
 
 ## Submit a pull request
 
-Commit the source, tests and affected generated files together. Review the staged paths with `git diff --cached --stat`. Push your branch to your fork or the project and open a pull request against `main`. Include the motivating request, what changed, the evidence, commands run and any untested clients. If AI assisted the work, identify the tool, version if known, stage, purpose and checks you performed. Keep the [project disclosure](README.md) accurate.
+Commit the source, tests and affected generated files together. Review the staged paths with `git diff --cached --stat`. Push your branch to your fork or the project and open a pull request against `main`. Include the motivating request, what changed, the evidence, commands run and any untested clients. Keep the [project disclosure](README.md) accurate.
 
 Leave version changes and tags to the release maintainer unless the pull request prepares a release.
 
@@ -60,18 +60,18 @@ Leave version changes and tags to the release maintainer unless the pull request
 
 ### 1. Prepare the release pull request
 
-Choose a patch for compatible fixes, a minor version for compatible additions or a major version for breaking changes. Use three integers without a suffix. The example below assumes the next patch is `1.0.1`.
+Choose a patch for compatible fixes, a minor version for compatible additions or a major version for breaking changes. Use three integers without a suffix. The example below assumes the next patch is `1.1.1`.
 
-1. Set `version` in `plugin.json` and `metadata.version` in `SKILL.md` to `"1.0.1"`. Only the tag and changelog heading use the leading `v`.
-2. Add `## v1.0.1` above the previous release in [CHANGELOG.md](CHANGELOG.md). Describe user-visible changes and any migration steps.
+1. Set `version` in `plugin.json` and `metadata.version` in `SKILL.md` to `"1.1.1"`. Only the tag and changelog heading use the leading `v`.
+2. Add `## v1.1.1` above the previous release in [CHANGELOG.md](CHANGELOG.md). Describe user-visible changes and any migration steps.
 3. Rebuild and run the tests above. Preview the release locally without uploading anything.
 
 ```sh
-python3 release.py v1.0.1
+python3 release.py v1.1.1
 (cd dist/assets && shasum -a 256 -c SHA256SUMS)
 ```
 
-Use a fresh output directory. If `dist/` exists, pass `--out dist/preview-1.0.1` with an unused name and adjust the verification path. On Linux, `sha256sum -c SHA256SUMS` also works. Review `dist/NOTES.md` and the five downloads plus `SHA256SUMS` in `dist/assets/`. Commit the version changes, changelog and regenerated files in `packages/`. Leave the preview out of Git.
+Use a fresh output directory. If `dist/` exists, pass `--out dist/preview-1.1.1` with an unused name and adjust the verification path. On Linux, `sha256sum -c SHA256SUMS` also works. Review `dist/NOTES.md` and the five downloads plus `SHA256SUMS` in `dist/assets/`. Commit the version changes, changelog and regenerated files in `packages/`. Leave the preview out of Git.
 
 ### 2. Tag the merged commit
 
@@ -89,7 +89,7 @@ git log -1 --oneline
 **Pushing the tag publishes the release.** Replace the example tag with the version you prepared. Push only that tag.
 
 ```sh
-tag=v1.0.1
+tag=v1.1.1
 git tag -a "$tag" origin/main -m "Scientific Plots Guru $tag" &&
 git push origin "refs/tags/$tag"
 ```

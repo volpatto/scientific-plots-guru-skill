@@ -83,7 +83,7 @@ In this [reproducible example](examples/README.md), the median within-filter cha
 
 - “Review these two velocity fields. Check the color scales, vector lengths, masks and units. List only issues that could change the interpretation.”
 - “Turn this notebook plot into a journal figure and a slide. Preserve the source values, explain the intervals and report the export dimensions.”
-- “Plan a graphical abstract from these results. Check the named journal’s current AI policy and identify the source of every claim before creating artwork.”
+- “Plan a graphical abstract from these results. Show the comparison, identify the source of each number and check the result at thumbnail size.”
 
 ## What the skill reads
 
@@ -95,8 +95,7 @@ The [entry point](skills/scientific-plots-guru/SKILL.md) directs the assistant t
 | Interpret intervals, pairing, fits, prediction errors or calibration | [Uncertainty and models](skills/scientific-plots-guru/references/uncertainty.md) |
 | Compare fields, phases, spectra, refinement studies or performance | [Computational and spatial figures](skills/scientific-plots-guru/references/computational.md) |
 | Check accessibility, captions, layout, resolution and exports | [Design and delivery](skills/scientific-plots-guru/references/delivery.md) |
-| Plan a visual summary and check publisher restrictions | [Graphical abstracts](skills/scientific-plots-guru/references/graphical-abstracts.md) |
-| Identify permitted assistance and disclosure obligations in Brazil | [Research integrity](skills/scientific-plots-guru/references/integrity.md) |
+| Plan a visual summary and check thumbnail legibility | [Graphical abstracts](skills/scientific-plots-guru/references/graphical-abstracts.md) |
 | Trace recommendations to the papers and design guides | [Sources and scope](skills/scientific-plots-guru/references/sources.md) |
 
 ## Generative AI disclosure
@@ -105,9 +104,12 @@ OpenAI Codex (GPT-6) generated this skill at the maintainer's request. It synthe
 
 The local discovery test used Codex CLI 0.179.0-alpha.5.1 on macOS with isolated user and project profiles. All three web packages passed local checks. We also verified that ChatGPT connected the plugin and Gemini installed the skill. We did not test the Claude upload or figure generation in the web clients.
 
-This statement covers development of the skill. Researchers must disclose their own use where applicable. [CAPES Portaria 494/2026](https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file) covers AI systems in graduate work and restricts uses in certain reports. [CNPq's integrity guidelines](https://www.gov.br/cnpq/pt-br/composicao/comissao-de-integridade/diretrizes) require identifying generative tools and purposes in the relevant texts and electronic presentations.
+## Guidance for researchers in Brazil
 
-[CNPq Portaria 3.004/2026](https://www.gov.br/cnpq/pt-br/acesso-a-informacao/institucional/atos-normativos/copy_of_2025/copy_of_portarias) also specifies the research stage, the version when available and where to declare assistance. Projects that train predictive models have a separate declaration requirement. Check the applicable institution, funding instrument and journal rules. The [scope and examples](skills/scientific-plots-guru/references/integrity.md) reflect sources consulted on 19 December 2026.
+The disclosure above describes how the skill was developed. Researchers are responsible for checking the requirements that apply to their own work, including institutional, funding and publication rules. The installed skill focuses on scientific figures. This section is for readers of the repository and is excluded from the installation packages.
+
+- [CAPES Portaria 494/2026](https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file) addresses the use of AI systems in graduate work and limits certain uses in technical and financial reports. See articles 11, 14 and 33 for the different contexts.
+- [CNPq’s research integrity guidelines](https://www.gov.br/cnpq/pt-br/composicao/comissao-de-integridade/diretrizes) address identifying generative tools and their purposes in research texts and electronic presentations. The [official register of CNPq ordinances](https://www.gov.br/cnpq/pt-br/acesso-a-informacao/institucional/atos-normativos/copy_of_2025/copy_of_portarias) lists Portaria 2.664/2026 on research integrity and Portaria 3.004/2026 on generative and predictive AI in CNPq-supported research.
 
 ## Maintenance and license
 

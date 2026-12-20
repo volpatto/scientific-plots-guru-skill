@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "scientific-plots-guru",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Plan, plot and review scientific figures, uncertainty displays and graphical abstracts.",
   "homepage": "https://github.com/volpatto/scientific-plots-guru-skill",
   "repository": "https://github.com/volpatto/scientific-plots-guru-skill",

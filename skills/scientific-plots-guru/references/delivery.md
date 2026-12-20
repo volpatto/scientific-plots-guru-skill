@@ -8,7 +8,7 @@
 | Talk or teaching | Reduce simultaneous comparisons. Enlarge symbols, labels and strokes. Replace distant legends with direct labels. Explain unfamiliar symbols in place. | View at audience distance. Make the key contrast visible before the explanation. |
 | Poster | Give a nearby heading the main finding and use a single clear comparison per group of panels. | Check what survives at a distance, then inspect labels up close. |
 | Web or interactive display | Make the initial view interpretable. Label filters, scale changes and denominators. Provide keyboard access, a text equivalent and a static fallback. | Test a small viewport and a path without hover or color cues. Keep the same evidence in the export. |
-| Graphical abstract | Follow the journal's policy and template first. | See [graphical abstracts](graphical-abstracts.md) for thumbnail, rights and publisher checks. |
+| Graphical abstract | Fit the key comparison to the target template. | Check that labels and symbols remain distinct in the [thumbnail](graphical-abstracts.md#design-for-the-final-display-size). |
 
 Recompose the plot for each medium when necessary. In a talk, selecting fewer traces can help if the selection is transparent and leaves the conclusion intact. In a paper, preserve access to all relevant traces. See [Rougier et al., Fig. 3](https://doi.org/10.1371/journal.pcbi.1003833).
 

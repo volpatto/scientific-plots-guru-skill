@@ -18,12 +18,10 @@ These references explain the reasoning behind the skill. The procedures and synt
 - A close axis range can reveal a small change in a trace. It can also exaggerate the length of a bar. Decide whether the reader compares positions, differences or lengths from a baseline.
 - A spare figure can still need redundant cues. A dashed line and an explicit label can preserve information when hue disappears. Choose color for its meaning even when it is inexpensive to print.
 - Linking independent categories implies continuity. Linking two measurements on one unit can reveal the paired design. Make the link's meaning explicit.
-- The papers discuss presentation principles. They do not determine which estimator, model, error distribution, physical boundary or journal policy applies. Check those against the specific study and destination.
+- The papers discuss presentation principles. They do not determine which estimator, model, error distribution, or physical boundary applies. Check these against the study design.
 
-## Design guidance and policies
+## Design guidance
 
-[Princeton University Library](https://libguides.princeton.edu/c.php?g=1308009&p=9613825) covers sketching, grouping and accessibility. [Springer Nature Research Solutions](https://solutions.springernature.com/blogs/visibility/5-tips-for-creating-a-graphical-abstract) addresses audience, focus and consistency. [Elsevier's graphical abstract instructions](https://www.elsevier.com/researcher/author/tools-and-resources/graphical-abstract) describe the separate file and its display size. See [graphical abstracts](graphical-abstracts.md) for the distinction between design advice and current publisher rules.
+[Princeton University Library](https://libguides.princeton.edu/c.php?g=1308009&p=9613825) covers sketching, grouping and accessibility. [Springer Nature Research Solutions](https://solutions.springernature.com/blogs/visibility/5-tips-for-creating-a-graphical-abstract) addresses audience, focus and consistency. [Elsevier's graphical abstract instructions](https://www.elsevier.com/researcher/author/tools-and-resources/graphical-abstract) describe the separate file and its display size. See [graphical abstracts](graphical-abstracts.md) for layout and legibility checks.
 
-The [Brazilian integrity guide](integrity.md) identifies the CAPES and CNPq provisions relevant to figures and AI disclosure. Additional sources for statistical, computational and accessibility decisions appear next to the guidance they support.
-
-The MIT license covers the original skill materials. References remain subject to their own terms. No source articles or third-party illustrations are bundled.
+Additional sources for statistical, computational and accessibility decisions appear next to the guidance they support.

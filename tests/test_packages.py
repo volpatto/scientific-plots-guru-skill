@@ -12,6 +12,14 @@ from zipfile import ZipFile
 import build
 
 NAME = "scientific-plots-guru"
+FIGURE_GUIDES = {
+    "computational",
+    "delivery",
+    "graphical-abstracts",
+    "plot-selection",
+    "sources",
+    "uncertainty",
+}
 
 
 def skill_files(root):
@@ -23,6 +31,12 @@ def skill_files(root):
 
 
 class PackageTests(unittest.TestCase):
+    def test_skill_inventory(self):
+        # Check against the intended contents independently of the builder's glob.
+        expected = {"SKILL.md", "LICENSE.txt", "agents/openai.yaml"}
+        expected.update(f"references/{name}.md" for name in FIGURE_GUIDES)
+        self.assertEqual(set(skill_files(build.SOURCE)), expected)
+
     def test_distribution_matches_source(self):
         for name, contents in build.outputs().items():
             with self.subTest(name=name):
@@ -53,6 +67,10 @@ class PackageTests(unittest.TestCase):
                         )
                         names.remove(file)
                 if client == "chatgpt":
+                    self.assertEqual(
+                        archive.read("plugin.json"),
+                        (build.ROOT / "plugin.json").read_bytes(),
+                    )
                     manifest = json.loads(archive.read("plugin.json"))
                     self.assertEqual(manifest["name"], NAME)
                     self.assertIn(
@@ -123,3 +141,25 @@ class PackageTests(unittest.TestCase):
         self.assertNotRegex(combined, r"\]\((?:references/)?[\w-]+\.md")
         self.assertNotIn("/Users/", combined)
         self.assertLess(len(main.encode("utf-8")), 24_000)
+
+    def test_handbook_matches_the_complete_skill(self):
+        # Reconcile each section with its source, allowing only local link rewrites.
+        source = skill_files(build.SOURCE)
+        guide = (build.OUT / f"{NAME}.md").read_text(encoding="utf-8")
+        body, heading, license_text = guide.rpartition("\n## License\n")
+        self.assertTrue(heading)
+        self.assertEqual(license_text.strip(), source["LICENSE.txt"].decode().strip())
+        sections = re.split(r'^<a id="([^"]+)"></a>$', body, flags=re.MULTILINE)
+        self.assertCountEqual(sections[1::2], FIGURE_GUIDES)
+        documents = {"SKILL.md": sections[0]}
+        for name, text in zip(sections[1::2], sections[2::2]):
+            documents[f"references/{name}.md"] = text
+        for path, text in documents.items():
+            with self.subTest(path=path):
+                original = source[path].decode()
+                for name in FIGURE_GUIDES:
+                    for prefix in ("", "references/"):
+                        link = f"]({prefix}{name}.md"
+                        original = original.replace(link + ")", f"](#{name})")
+                        original = original.replace(link + "#", "](#")
+                self.assertEqual(text.strip(), original.strip())
