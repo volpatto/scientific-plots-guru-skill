@@ -1,0 +1,108 @@
+# Scientific Plots Guru
+
+[Skill](skills/scientific-plots-guru/SKILL.md) · [Sources](skills/scientific-plots-guru/references/sources.md) · [MIT license](LICENSE)
+
+Ask your assistant to design a research figure, plot data in your existing codebase, review a chart against its source, or plan a graphical abstract. The skill tells the assistant how to check the scientific comparison and how to report what it could verify. Rendering requires a host with suitable tools. The skill itself consists of text files.
+
+## Install
+
+### ChatGPT, Claude or Gemini in the browser
+
+Choose **one** ZIP for your product. Download the actual file under [packages](packages), without unzipping it. If your repository viewer shows a file page, choose **Download raw file**. The repository ZIP contains development files and has a different layout.
+
+| Product | Download | Import and use |
+| --- | --- | --- |
+| [ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) | [ChatGPT plugin](packages/scientific-plots-guru-chatgpt.zip) | In ChatGPT web, open **Plugins → Add ZIP file** if available. Import the personal copy and enable it. Type `@` to select the skill or ask for it by name. |
+| [Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | [Claude skill](packages/scientific-plots-guru-claude.zip) | Enable code execution and file creation where required. Choose **Plugins → Add → Upload plugin**. In the older interface use **Customize → Skills → + → Create skill → Upload a skill**. Enable the skill. |
+| [Gemini Apps](https://support.google.com/gemini/answer/17094296?hl=en) | [Gemini skill](packages/scientific-plots-guru-gemini.zip) | On a computer, choose **Customize → Skills → Create → Upload**, select the ZIP, review and create the skill. Ask for it by name. |
+
+Availability varies by plan, product and administrator. The ChatGPT ZIP uses a [portable plugin manifest](https://developers.openai.com/plugins/build/plugins). The [standalone skill uploader](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) is a separate interface. Claude's ZIP contains a single skill directory. Gemini's ZIP opens directly at `SKILL.md`.
+
+**No upload menu for skills?** If attachments are allowed, attach [the complete Markdown guide](packages/scientific-plots-guru.md) to a conversation and ask “Use the attached Scientific Plots Guru guide to review my figure.” This supplies context for that chat only. Check confidentiality before sharing research material.
+
+### Codex, Claude Code, Antigravity and Gemini CLI
+
+Open a terminal in the repository root after cloning or extracting the repository. Run the command for your client. The installer needs Python 3.9+ and no third-party packages. On Windows, use `py -3` in place of `python3`.
+
+| Client | User installation | Verify in the client |
+| --- | --- | --- |
+| [Codex](https://learn.chatgpt.com/docs/build-skills) | `python3 install.py codex` | Open a new session. Use `/skills` or `$scientific-plots-guru` in the CLI. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 install.py claude` | Enter `/scientific-plots-guru` followed by your task. |
+| [Antigravity](https://antigravity.google/docs/skills/) | `python3 install.py antigravity` | Reopen the workspace. Try `/scientific-plots-guru` or ask for it by name. |
+| [Legacy Gemini CLI](https://geminicli.com/docs/cli/skills/) | `python3 install.py gemini` | Run `/skills reload` and `/skills list`. Google is [moving to Antigravity](https://geminicli.com/). |
+
+To install for all local clients in one step, run `python3 install.py all`. You can also combine names. Local installation copies the skill and a checksum receipt. It does not install clients, use the network or sync with web accounts. Avoid duplicate copies in the same search path.
+
+```sh
+python3 install.py codex claude --dry-run
+python3 install.py codex claude
+python3 install.py codex claude --check
+```
+
+For a **single project**, add `--project /path/to/existing/project` to any command, including update or removal. Use `--update` after obtaining a new copy of this repository. Use `--uninstall` to remove clean managed copies. A shared directory serves all clients that read it. Uninstalling one shared copy affects those clients.
+
+<details>
+<summary>Manual installation, paths and troubleshooting</summary>
+
+Copy the entire [scientific-plots-guru folder](skills/scientific-plots-guru) into the appropriate parent. Check that `scientific-plots-guru/SKILL.md` and the adjacent `references/` directory are present. Keep your own backup when managing a copy manually.
+
+| Clients | User parent | Project parent |
+| --- | --- | --- |
+| Codex and legacy Gemini CLI | `~/.agents/skills/` | `.agents/skills/` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Antigravity App, CLI and IDE | `~/.gemini/config/skills/` | `.agents/skills/` |
+
+Google documents the shared locations in its [migration guide](https://antigravity.google/docs/cli/gcli-migration/). A remote session needs its own accessible copy. If the skill is missing, reload the client, check the active account, workspace trust and skill permissions, then look for a duplicate folder level. A successful `--check` verifies files only.
+
+The installer refuses to overwrite manual copies, linked destinations or files that differ from the neighboring `.scientific-plots-guru.sha256` receipt. If it stops, inspect the reported path and back up your changes. To switch to a fresh managed copy, move the old folder and its receipt, if present, outside the skills directory before installing again.
+
+</details>
+
+## Try it
+
+> Use Scientific Plots Guru to plot the change in pressure drop for each filter. Match readings by filter ID. Explain the exception, give a caption and supply the code.
+
+![In a synthetic example, pressure drop fell by 1–10 kPa in seven filters after cleaning. In F04 it rose from 21 to 24 kPa.](examples/paired.png)
+
+In this [reproducible example](examples/README.md), the median within-filter change was −4.5 kPa. Subtracting the before median from the after median gives −4.0 kPa. Showing each pair also reveals the one increase.
+
+### More examples
+
+- “Review these two velocity fields. Check the color scales, vector lengths, masks and units. List only issues that could change the interpretation.”
+- “Turn this notebook plot into a journal figure and a slide. Preserve the source values, explain the intervals and report the export dimensions.”
+- “Plan a graphical abstract from these results. Check the named journal’s current AI policy and identify the source of every claim before creating artwork.”
+
+## What the skill reads
+
+The [entry point](skills/scientific-plots-guru/SKILL.md) directs the assistant to the relevant guides.
+
+| Need | Guide |
+| --- | --- |
+| Choose a display by task, sample structure or data density | [Plot selection](skills/scientific-plots-guru/references/plot-selection.md) |
+| Interpret intervals, pairing, fits, prediction errors or calibration | [Uncertainty and models](skills/scientific-plots-guru/references/uncertainty.md) |
+| Compare fields, phases, spectra, refinement studies or performance | [Computational and spatial figures](skills/scientific-plots-guru/references/computational.md) |
+| Check accessibility, captions, layout, resolution and exports | [Design and delivery](skills/scientific-plots-guru/references/delivery.md) |
+| Plan a visual summary and check publisher restrictions | [Graphical abstracts](skills/scientific-plots-guru/references/graphical-abstracts.md) |
+| Identify permitted assistance and disclosure obligations in Brazil | [Research integrity](skills/scientific-plots-guru/references/integrity.md) |
+| Trace recommendations to the papers and design guides | [Sources and scope](skills/scientific-plots-guru/references/sources.md) |
+
+## Generative AI disclosure
+
+OpenAI Codex (GPT-6) generated this skill at the maintainer's request. It synthesized the cited literature and policies, drafted the instructions and documentation, created the synthetic example, and wrote and tested the installation and packaging tools. Human maintainers remain responsible for source verification, scientific accuracy, code review and release decisions. Automated checks do not establish human approval.
+
+The local discovery test used Codex CLI 0.179.0-alpha.5.1 on macOS with isolated user and project profiles. All three web packages passed local checks. We also verified that ChatGPT connected the plugin and Gemini installed the skill. We did not test the Claude upload or figure generation in the web clients.
+
+This statement covers development of the skill. Researchers must disclose their own use where applicable. [CAPES Portaria 494/2026](https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file) covers AI systems in graduate work and restricts uses in certain reports. [CNPq's integrity guidelines](https://www.gov.br/cnpq/pt-br/composicao/comissao-de-integridade/diretrizes) require identifying generative tools and purposes in the relevant texts and electronic presentations.
+
+[CNPq Portaria 3.004/2026](https://www.gov.br/cnpq/pt-br/acesso-a-informacao/institucional/atos-normativos/copy_of_2025/copy_of_portarias) also specifies the research stage, the version when available and where to declare assistance. Projects that train predictive models have a separate declaration requirement. Check the applicable institution, funding instrument and journal rules. The [scope and examples](skills/scientific-plots-guru/references/integrity.md) reflect sources consulted on 19 December 2026.
+
+## Maintenance and license
+
+Edit `skills/scientific-plots-guru/`, then rebuild and check the tracked packages from the repository root. The tests use temporary profiles and check installer behavior, archive contents and document links. See [behavioral checks](tests/scenarios.md) for tasks to try in a host.
+
+```sh
+python3 build.py
+python3 -m unittest discover -s tests -v
+```
+
+[MIT](LICENSE) covers the original repository materials. The cited papers, images and third-party materials retain their own terms. No publisher PDFs are redistributed.

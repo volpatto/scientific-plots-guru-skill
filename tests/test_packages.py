@@ -1,0 +1,89 @@
+"""Check the delivered documents, including the three different ZIP roots."""
+
+import json
+import re
+import unittest
+from pathlib import Path
+from zipfile import ZipFile
+
+import build
+
+NAME = "scientific-plots-guru"
+
+
+class PackageTests(unittest.TestCase):
+    def test_distribution_matches_source(self):
+        for name, contents in build.outputs().items():
+            with self.subTest(name=name):
+                self.assertEqual(
+                    (build.OUT / name).read_bytes(), contents, "Run python build.py"
+                )
+
+    def test_zip_layout_and_contents(self):
+        expected = {
+            p.relative_to(build.SOURCE).as_posix(): p.read_bytes()
+            for p in build.SOURCE.rglob("*")
+            if p.is_file() and p.name != ".DS_Store"
+        }
+        self.assertEqual(expected["LICENSE.txt"], (build.ROOT / "LICENSE").read_bytes())
+        for client, prefix in (
+            ("gemini", ""),
+            ("claude", NAME + "/"),
+            ("chatgpt", f"skills/{NAME}/"),
+        ):
+            with (
+                self.subTest(client=client),
+                ZipFile(build.OUT / f"{NAME}-{client}.zip") as archive,
+            ):
+                self.assertIsNone(archive.testzip())
+                names = archive.namelist()
+                self.assertEqual(len(names), len(set(names)))
+                if client == "chatgpt":
+                    manifest = json.loads(archive.read("plugin.json"))
+                    self.assertEqual(manifest["name"], NAME)
+                    self.assertIn(
+                        f'version: "{manifest["version"]}"',
+                        expected["SKILL.md"].decode(),
+                    )
+                    names.remove("plugin.json")
+                self.assertIn(prefix + "SKILL.md", names)
+                self.assertEqual(set(names), {prefix + p for p in expected})
+                for member in names:
+                    self.assertIn(Path(member).suffix, (".md", ".yaml", ".txt"))
+                    self.assertEqual(
+                        archive.read(member), expected[member[len(prefix) :]]
+                    )
+                    archive.read(member).decode("utf-8")
+
+    def test_document_links(self):
+        sources = list(build.SOURCE.rglob("*.md"))
+        for root in (build.ROOT, build.ROOT / "examples"):
+            sources += list(root.glob("*.md"))
+        sources += list(build.OUT.glob("*.md"))
+        for path in sources:
+            md = path.read_text(encoding="utf-8")
+            for link in re.findall(r"\]\(([^)]+)\)", md):
+                if link.startswith("https://"):
+                    continue
+                name, _, fragment = link.partition("#")
+                target = (path.parent / name).resolve() if name else path
+                self.assertTrue(target.is_relative_to(build.ROOT), link)
+                self.assertTrue(target.exists(), (path, link))
+                if fragment:
+                    text = target.read_text(encoding="utf-8")
+                    titles = re.findall("^#+ (.+)$", text, re.MULTILINE)
+                    anchors = [
+                        re.sub(r"[^\w -]", "", t.lower()).replace(" ", "-")
+                        for t in titles
+                    ]
+                    anchors += re.findall(r'<a id="([^"]+)">', text)
+                    self.assertIn(fragment, anchors, link)
+
+    def test_references_travel_with_skill(self):
+        main = (build.SOURCE / "SKILL.md").read_text(encoding="utf-8")
+        for ref in (build.SOURCE / "references").glob("*.md"):
+            self.assertIn(f"(references/{ref.name})", main)
+        combined = (build.OUT / f"{NAME}.md").read_text(encoding="utf-8")
+        self.assertNotRegex(combined, r"\]\((?:references/)?[\w-]+\.md")
+        self.assertNotIn("/Users/", combined)
+        self.assertLess(len(main.encode("utf-8")), 24_000)

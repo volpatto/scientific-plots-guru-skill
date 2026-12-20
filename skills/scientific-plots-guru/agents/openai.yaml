@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Plots Guru"
+  short_description: "Design and audit scientific figures and graphical abstracts"
+  default_prompt: "Use $scientific-plots-guru to review my figure, check its data and uncertainty, and suggest concrete revisions."
